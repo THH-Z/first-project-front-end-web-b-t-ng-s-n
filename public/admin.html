@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Bất Động Sản - Admin</title>
+  <link rel="stylesheet" href="/public/icons-1.12.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li>🏘️ Quản lý BĐS</li>
+      <li>👤 Người dùng</li>
+      <li>📝 Duyệt tin</li>
+      <li>📊 Báo cáo</li>
+      <li>⚙️ Cài đặt</li>
+      <li>🚪 Đăng xuất</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <h1>Quản lý Bất Động Sản</h1>
+
+    <div class="filter">
+      <input type="text" placeholder="Tìm theo tiêu đề" class="bi bi-search">
+      <select>
+        <option>Loại: Tất cả</option>
+        <option>Bán</option>
+        <option>Cho thuê</option>
+      </select>
+      <input type="text" placeholder="Từ giá (triệu)">
+      <input type="text" placeholder="Đến giá (tỷ)">
+      <select>
+        <option>Trạng thái: Tất cả</option>
+        <option>Đã duyệt</option>
+        <option>Chờ duyệt</option>
+        <option>Ẩn</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tiêu đề</th>
+            <th>Loại</th>
+            <th>Giá</th>
+            <th>Vị trí</th>
+            <th>Người đăng</th>
+            <th>Trạng thái</th>
+            <th>Ngày đăng</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Nhà phố Quận 1</td>
+            <td>Bán</td>
+            <td>5.2 tỷ</td>
+            <td>TP.HCM</td>
+            <td>nguyenA</td>
+            <td>Đã duyệt</td>
+            <td>10/05/2025</td>
+            <td class="actions">
+              <button>✏️</button>
+              <button>🗑️</button>
+              <button>👁️</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Căn hộ GoldView</td>
+            <td>Cho thuê</td>
+            <td>12 triệu</td>
+            <td>TP.HCM</td>
+            <td>leB</td>
+            <td>Chờ duyệt</td>
+            <td>09/05/2025</td>
+            <td class="actions">
+              <button>✅</button>
+              <button>❌</button>
+              <button>👁️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+ <script>
+async function fetchProducts() {
+  const response = await fetch('http://localhost:3000/products');
+  const data = await response.json();
+  renderProducts(data);
+}
+
+function renderProducts(products) {
+  const tbody = document.querySelector("tbody");
+  tbody.innerHTML = ''; // Xóa nội dung mẫu cứng cũ
+
+  products.forEach((product, index) => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${product.title}</td>
+      <td>${product.type}</td>
+      <td>${product.price}</td>
+      <td>${product.location}</td>
+      <td>admin</td>
+      <td>Đã duyệt</td>
+      <td>${product.time}</td>
+      <td class="actions">
+        <button onclick="editProduct('${product.id}')">✏️</button>
+        <button onclick="deleteProduct('${product.id}')">🗑️</button>
+        <button onclick="viewProduct('${product.id}')">👁️</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function deleteProduct(id) {
+  fetch(`http://localhost:3000/products/${id}`, {
+    method: 'DELETE'
+  }).then(() => fetchProducts());
+}
+
+// Hàm mẫu, có thể mở modal để sửa
+function editProduct(id) {
+  alert("Chức năng sửa sản phẩm đang phát triển cho ID: " + id);
+}
+
+function viewProduct(id) {
+  alert("Xem chi tiết sản phẩm ID: " + id);
+}
+
+// Load sản phẩm khi trang mở
+fetchProducts();
+</script>
+
+</body>
+</html>

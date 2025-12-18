@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OA</title>
+    <link rel="stylesheet" href="icons-1.12.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/index.css">
+    <link rel="icon" href="IMG/assets_task_01jvh2c7ajfejbfw3t6m2j4r7k_1747550929_img_2.webp">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <img src="/public/IMG/logo.png" height="60" alt="Logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="sell.ejs">Mua bán</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Cho thuê</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Dự án</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Tin tức</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Danh bạ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link"  href="about.ejs">About</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item position-relative" id="saved-wrapper" aria-label="Danh sách tin đã lưu" role="tooltip">
+        <a class="nav-link" href="javascript:void(0)" id="savedToggle">
+          <i class="bi bi-star"></i>
+        </a>
+        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill" id="saved-count" style="display:none;">0</span>
+
+       <div id="saved-popup" class="card position-absolute" style="top: 40px; right: 0; width: 300px; display: none; z-index: 1000;">
+        <div class="card-header fw-bold">Tin đã lưu</div>
+        <div class="card-body p-2" id="saved-content">
+        <p class="text-center text-muted my-3"><img src="https://staticfile.batdongsan.com.vn/images/empty-state.svg" alt="no data" width="100"></p>
+      </div>
+      <div class="card-footer text-end d-none" id="saved-footer">
+      <a href="#" class="btn btn-sm btn-outline-primary">Xem tất cả</a>
+     </div>
+   </div>
+    </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Đăng nhập</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Đăng ký</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-post ms-2" href="#">Đăng tin</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <body><div class="container my-5">
+    <h2 id="productTitle" class="mb-4 text-center"></h2>
+    <img id="productImage" class="img-fluid rounded mb-4" style="max-height: 400px; object-fit: cover;" alt="Ảnh sản phẩm">
+    
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <p id="productPrice" class="fs-4 fw-bold text-danger"></p>
+        <p id="productLocation" class="text-muted"></p>
+        <p id="productTime" class="text-muted"></p>
+      <div id="saveButtonWrapper" class="mt-3">
+          <button class="btn btn-outline-danger" id="openBookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal">
+  <i class="bi bi-calendar-heart-fill"></i> Đặt lịch
+</button>
+
+          <!-- Modal đặt lịch -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="bookingForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bookingModalLabel">Đặt lịch xem nhà</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="bookingName" class="form-label">Họ tên</label>
+            <input type="text" class="form-control" id="bookingName" required>
+          </div>
+          <div class="mb-3">
+            <label for="bookingPhone" class="form-label">Số điện thoại</label>
+            <input type="tel" class="form-control" id="bookingPhone" required>
+          </div>
+          <div class="mb-3">
+            <label for="bookingDate" class="form-label">Chọn ngày</label>
+            <input type="date" class="form-control" id="bookingDate" required>
+          </div>
+          <div class="mb-3">
+            <label for="bookingTime" class="form-label">Chọn giờ</label>
+            <input type="time" class="form-control" id="bookingTime" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Xác nhận</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+        </div>
+        <div id="saveButtonWrapper" class="mt-3">
+          <button class="btn btn-outline-danger" id="saveBtn">
+            <i class="bi bi-star"></i> Lưu tin
+          </button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <ul class="list-group">
+          <li class="list-group-item"><strong>📐 Diện tích:</strong> <span id="productArea"></span> m²</li>
+          <li class="list-group-item"><strong>🛏️ Số phòng:</strong> <span id="productRooms"></span></li>
+          <li class="list-group-item"><strong>🏠 Loại nhà:</strong> <span id="productType"></span></li>
+          <li class="list-group-item"><strong>🛠️ Tiện ích:</strong>
+            <span id="productAmenities"></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-secondary" onclick="window.history.back()">Quay lại</button>
+    </div>
+  </div>
+ <script src="/public/js/chitetsp.js"></script>
+  <footer class="site-footer bg-light mt-5 pt-4 pb-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <h5 class="text-uppercase">Về chúng tôi</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Giới thiệu</a></li>
+          <li><a href="#" class="footer-link">Liên hệ</a></li>
+          <li><a href="#" class="footer-link">Trợ giúp</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-3">
+        <h5 class="text-uppercase">Người dùng</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Đăng tin</a></li>
+          <li><a href="#" class="footer-link">Tin đã lưu</a></li>
+          <li><a href="#" class="footer-link">Tìm kiếm</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-3">
+        <h5 class="text-uppercase">Chính sách</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Bảo mật</a></li>
+          <li><a href="#" class="footer-link">Điều khoản</a></li>
+          <li><a href="#" class="footer-link">Khiếu nại</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-3">
+        <h5 class="text-uppercase">Liên hệ</h5>
+        <p>📞 (+84) 33 563 7965</p>
+        <p>✉️ support@example.com</p>
+        <p>📍 123 Đường ABC, Quận 1, TP.HCM</p>
+      </div>
+    </div>
+    <hr>
+    <div class="text-center small text-muted">© 2025 OA Real Estate. All rights reserved.</div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

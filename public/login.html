@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-box h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h3>Đăng nhập</h3>
+    <form id="loginForm">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email hoặc tên đăng nhập</label>
+        <input type="text" class="form-control" id="email" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Mật khẩu</label>
+        <input type="password" class="form-control" id="password" required>
+      </div>
+      <div class="d-grid">
+      <button type="submit" class="btn btn-primary"><a href="main.html">Đăng nhập</a></button>
+      </div>
+      <div class="text-center mt-3">
+        <a href="#">Quên mật khẩu?</a> • <a href="dangki.html">Đăng ký</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  fetch("http://localhost:3000/users/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ email, password })
+  })
+  .then(res => {
+    if (!res.ok) throw new Error("Sai tài khoản hoặc mật khẩu");
+    return res.json();
+  })
+  .then(data => {
+    // Lưu token hoặc cờ đã đăng nhập
+    localStorage.setItem("token", data.token); // nếu server trả token
+    localStorage.setItem("isLoggedIn", "true");
+    window.location.href = "main.html";
+  })
+  .catch(err => {
+    alert("Đăng nhập thất bại: " + err.message);
+  });
+});
+  </script>
+</body>
+</html>

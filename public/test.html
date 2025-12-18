@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OA</title>
+    <link rel="stylesheet" href="icons-1.12.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="IMG/assets_task_01jvh2c7ajfejbfw3t6m2j4r7k_1747550929_img_2.webp">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="IMG/logo.png" height="60" alt="Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#">Mua bán</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Cho thuê</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Dự án</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Tin tức</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Danh bạ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link"  href="#">About</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item position-relative" id="saved-wrapper" aria-label="Danh sách tin đã lưu" role="tooltip">
+        <a class="nav-link" href="javascript:void(0)" id="savedToggle">
+          <i class="bi bi-star"></i>
+        </a>
+        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill" id="saved-count" style="display:none;">0</span>
+
+       <div id="saved-popup" class="card position-absolute" style="top: 40px; right: 0; width: 300px; display: none; z-index: 1000;">
+        <div class="card-header fw-bold">Tin đã lưu</div>
+        <div class="card-body p-2" id="saved-content">
+        <p class="text-center text-muted my-3"><img src="https://staticfile.batdongsan.com.vn/images/empty-state.svg" alt="no data" width="100"></p>
+      </div>
+      <div class="card-footer text-end d-none" id="saved-footer">
+      <a href="#" class="btn btn-sm btn-outline-primary">Xem tất cả</a>
+     </div>
+   </div>
+    </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Đăng nhập</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Đăng ký</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-post ms-2" href="#">Đăng tin</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div style="margin-top: 80px;">
+  <h1 class="text-center">Trang chủ</h1>
+</div>
+<div class="search-wrapper">
+    
+  <div class="search-bar">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="cityDropdownBtn">
+      Hồ Chí Minh
+    </button>
+    <ul class="dropdown-menu" id="cityDropdown">
+      <li><a class="dropdown-item" href="#" onclick="selectCity('Hồ Chí Minh')">Hồ Chí Minh</a></li>
+      <li><a class="dropdown-item" href="#" onclick="selectCity('Hà Nội')">Hà Nội</a></li>
+      <li><a class="dropdown-item" href="#" onclick="selectCity('Đà Nẵng')">Đà Nẵng</a></li>
+      <li><a class="dropdown-item" href="#" onclick="selectCity('Cần Thơ')">Cần Thơ</a></li>
+    </ul>
+    <input type="text" class="form-control" placeholder="Tìm kiếm nhà đất..." id="searchInput">
+    <button class="find" type="button" onclick="search()"><i class="bi bi-search"></i></button>
+  </div>
+</div>
+<div class="filter-wrapper d-flex justify-content-center mt-3">
+  <div class="filter-bar d-flex flex-wrap align-items-center gap-2">
+    <div>
+  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="bi bi-funnel"></i> Lọc
+  </button>
+  <div class="dropdown-menu p-3" style="min-width: 300px;">
+    
+    <div class="mb-2">
+      <label for="areaSelect" class="form-label">Diện tích</label>
+      <select class="form-select" id="areaSelect">
+        <option selected>Chọn diện tích</option>
+        <option>Dưới 30 m²</option>
+        <option>30 - 50 m²</option>
+        <option>50 - 100 m²</option>
+        <option>Trên 100 m²</option>
+      </select>
+    </div>
+
+    <div class="mb-2">
+      <label for="roomSelect" class="form-label">Số phòng</label>
+      <select class="form-select" id="roomSelect">
+        <option selected>Chọn số phòng</option>
+        <option>1 phòng</option>
+        <option>2 phòng</option>
+        <option>3 phòng</option>
+        <option>4 phòng trở lên</option>
+      </select>
+    </div>
+    
+    <div>
+      <label class="form-label">Tiện ích</label>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="lift">
+        <label class="form-check-label" for="lift">Thang máy</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="parking">
+        <label class="form-check-label" for="parking">Bãi đỗ xe</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="pool">
+        <label class="form-check-label" for="pool">Hồ bơi</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="garden">
+        <label class="form-check-label" for="garden">Sân vườn</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+    Mức giá
+  </button>
+  <div class="dropdown-menu p-3" style="min-width: 300px;">
+    <div class="mb-2 d-flex gap-2">
+      <input type="number" class="form-control" id="minPrice" placeholder="Giá thấp nhất">
+      <input type="number" class="form-control" id="maxPrice" placeholder="Giá cao nhất">
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="priceRange" id="priceAll" checked>
+      <label class="form-check-label" for="priceAll">Tất cả mức giá</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="priceRange" id="price1">
+      <label class="form-check-label" for="price1">Dưới 500 triệu</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="priceRange" id="price2">
+      <label class="form-check-label" for="price2">500 - 800 triệu</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="priceRange" id="price3">
+      <label class="form-check-label" for="price3">800 triệu - 100 tỷ</label>
+    </div>
+    <div class="mt-2 text-end">
+      <button class="btn btn-sm btn-secondary" onclick="resetPrice()">Đặt lại</button>
+     <button class="btn btn-primary" id="applyPriceBtn" onclick="applyPrice()">Áp dụng</button>
+
+    </div>
+  </div>
+</div>
+
+<div>
+  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+    Loại nhà đất
+  </button>
+  <div class="dropdown-menu p-3" style="min-width: 300px;">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="typeAll" checked>
+      <label class="form-check-label" for="typeAll">Tất cả nhà đất</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="apt">
+      <label class="form-check-label" for="apt">Căn hộ chung cư</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="private">
+      <label class="form-check-label" for="private">Nhà riêng</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="villa">
+      <label class="form-check-label" for="villa">Nhà biệt thự, liền kề</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="street">
+      <label class="form-check-label" for="street">Nhà mặt phố</label>
+    </div>
+    <div class="mt-2 text-end">
+      <button class="btn btn-sm btn-secondary" onclick="resetType()">Đặt lại</button>
+      <button class="btn btn-primary" id="applyTypeBtn" onclick="applyType()">Áp dụng</button>
+    </div>
+  </div>
+</div>
+
+
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="verifiedSwitch">
+      <label class="form-check-label" for="verifiedSwitch">Tin xác thực</label>
+    </div>
+
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="agentSwitch">
+      <label class="form-check-label" for="agentSwitch">Môi giới chuyên nghiệp</label>
+    </div>
+    <div class="text-center mt-3">
+  <button class="btn btn-primary" onclick="applyFilters()">Lọc kết quả</button>
+</div>
+
+  </div>
+</div>
+ <hr>
+<div class="d-flex justify-content-center">
+  <div class="row justify-content-center" id="product-list" style="max-width: 1200px;">
+    <!-- Danh sách sản phẩm -->
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+<footer>
+ <div class="foot text-center py-4">
+    <p class="mb-1 fw-bold">Liên hệ</p>
+    <p class="mb-1">Điện thoại: <a href="tel:+0335637965" class="text-decoration-none">(+84) 33 563 7965</a></p>
+    <p class="mb-1">Email: <a href="mailto:support@example.com" class="text-decoration-none">support@example.com</a></p>
+    <p class="mb-1">Facebook: <a href="https://www.facebook.com/yourpage" target="_blank" class="text-decoration-none">facebook.com/yourpage</a></p>
+    <p class="mb-0">Địa chỉ: 123 Đường ABC, Quận 1, TP. Hồ Chí Min
+</footer>
+</html>
